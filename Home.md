@@ -8,7 +8,7 @@ This wiki is also for additional "lessons", articles about general WebGL program
 (How GPUs work in general, Vertex Shaders, Fragment Shaders)
 
 ## Code documentation:
-(class and method descriptions, usage instructions)
+This is where to find class and method descriptions, and any usage instructions.
 
 Classes defined in [tiny-graphics.js](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/tiny-graphics.js)
 
