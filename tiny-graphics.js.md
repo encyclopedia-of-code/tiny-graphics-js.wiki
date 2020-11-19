@@ -205,12 +205,12 @@ in serious damage to performance, since these objects are not meant to be transm
 (remember that render_animation is called every frame!). If a failure to heed this is detected, an error message
 results.
 
-To use class Scene, override init() as well as at least one of the below 4 functions, which will be automatically
+To use class Component, override init() as well as at least one of the below 4 functions, which will be automatically
 called by other classes:
 
 render_layout (div, options = {})
 render_animation (context) {}
-render_documentation () {}
+render_explanation () {}
 render_controls () {}
 
 See lesson called "Component" for their descriptions. Consult the included demos for examples on how to make your
