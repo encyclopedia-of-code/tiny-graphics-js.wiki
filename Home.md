@@ -1,4 +1,4 @@
-Welcome to the tiny-graphics-js wiki!  This wiki is for documentation for each of the class definitions included in tiny-graphics-js, organized by which file they appear in.
+This wiki is for documentation for each of the class definitions included in tiny-graphics-js, organized by which file they appear in.
 
 This wiki is also for additional "lessons", articles about general WebGL programming that will be referenced throughout the library.
 
