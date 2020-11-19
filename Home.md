@@ -5,3 +5,9 @@ Lessons:
 [Shaders](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/Shaders)
 (How GPUs work in general, Vertex Shaders, Fragment Shaders)
 
+Code documentation:
+(class and method descriptions, usage instructions)
+
+[tiny-graphics.js](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/tiny-graphics.js)
+
+
