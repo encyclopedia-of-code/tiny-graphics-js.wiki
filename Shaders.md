@@ -1,13 +1,13 @@
-Shaders
+# Shaders
 
-How GPUs work in general:
+## How GPUs work in general:
 
 Every time the graphics card (GPU) draws a shape for us, it will run two programs: The vertex shader, then the fragment
 shader. That's their order. The code for both shader programs is just a string when you deal with it in JavaScript;
 later, at runtime, you will send it to the graphics card. Once the shaders arrive, both get compiled and linked by the
 GPU hardware, and then are ready to use.
 
-What shader programs do is to answer these questions:
+### What shader programs do is to answer these questions:
 
 Vertex Shader: Given all the points defining a shape, where should they land onscreen this time?
 Fragment Shader: Given all the pixels overlapped by a triangle, what determines their colors?
@@ -38,7 +38,7 @@ index at once. In GLSL, any input data fields will appear to refer to just one e
 stored vertices at once in parallel. Branching down different code paths per element index isn't impossible but it's
 expensive (slow), because the hardware doesn't expect you to do it.
 
-Vertex Shaders
+## Vertex Shaders
 
 The purpose of this vertex shader program is to calculate the final resting place of vertices in screen coordinates.
 Each vertex starts out in local object coordinates and then undergoes a matrix transform to land somewhere onscreen, or
@@ -61,7 +61,7 @@ comes up with a discrete pixel list by stepping between the endpoints of a primi
 6. Finally, as per-triangle pixel lists become ready, the GPU launches an instance of the "Fragment Shader" to act on
 each pixel of each triangle. Moving on to the next phase of GPU drawing, the fragment program runs.
 
-Fragment Shaders
+## Fragment Shaders
 
 The fragment shader runs after the vertex shader. Its input is the full set of pixels that the GPU has determined
 overlap one triangle. There are usually lots of triangles to draw and color, so the GPU will stream in the correct
