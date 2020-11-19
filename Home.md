@@ -11,3 +11,7 @@ This wiki is also for additional "lessons", articles about general WebGL program
 This is where to find class and method descriptions, and any usage instructions.
 
 Classes defined within file [tiny-graphics.js](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/tiny-graphics.js)
+- Shape
+- Shader
+- Texture
+- Component
