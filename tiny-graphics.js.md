@@ -71,7 +71,7 @@ no vertices are shared across seams. Internal helper function.
 
 const Shader
 
-See the lesson called "Shaders".
+See the lesson called ["Shaders"](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/Shaders).
 
 Shader loads a GLSL shader program onto your graphics card, starting from a JavaScript string. To use, make subclasses
 of Shader that override special functions that define these strings of GLSL code. The base class will command the GPU to
@@ -107,12 +107,12 @@ NOTE: Override the following:
 vertex_glsl_code ()
 
 You must override this function to make a Shader; does nothing by default. Returns a string containing GLSL code for
-a custom vertex shader. See the lesson called "Vertex Shaders".
+a custom vertex shader. See the lesson called ["Vertex Shaders"](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/Shaders#vertex-shaders).
 
 fragment_glsl_code ()
 
 You must override this function to make a Shader; does nothing by default. Returns a string containing GLSL code for
-a custom fragment shader. See the lesson called "Fragment Shaders".
+a custom fragment shader. See the lesson called ["Fragment Shaders"](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/Shaders#fragment-shaders).
 
 update_GPU ()
 
@@ -144,7 +144,7 @@ using a shader with many sampler variables.
 
 class Component
 
-See the lesson called "Component".
+See the lesson called ["Components"](https://github.com/encyclopedia-of-code/tiny-graphics-js#components).
 
 To use Component, override certain methods. To draw a 3D scene, override render_animation and call draw() on existing
 Shapes.
@@ -213,7 +213,7 @@ render_animation (context) {}
 render_explanation () {}
 render_controls () {}
 
-See lesson called "Component" for their descriptions. Consult the included demos for examples on how to make your
+See lesson called ["Components"](https://github.com/encyclopedia-of-code/tiny-graphics-js#components) for their descriptions. Consult the included demos for examples on how to make your
 own implementations.
 
 Note that render_layout() comes with a default implementation. By default, it sets up a reasonable HTML document with a
