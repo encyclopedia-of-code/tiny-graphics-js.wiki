@@ -2,6 +2,6 @@ Welcome to the tiny-graphics-js wiki!  This wiki is for documentation for each o
 
 Lessons:
 
-Shaders
+[Shaders](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/Shaders)
 (How GPUs work in general, Vertex Shaders, Fragment Shaders)
 
