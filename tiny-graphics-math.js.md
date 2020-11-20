@@ -141,7 +141,7 @@ class Vector3 extends Float32Array
 ```javascript
 static create( x, y, z )
 ```
-See above description of the general-sized `Vector`'s method create(). In addition, shorthand for `Vector3::create`
+See above description of the general-sized `Vector`'s method `create()`. In addition, shorthand for `Vector3::create`
 exists
 in the library:
 ```javascript
