@@ -9,7 +9,7 @@ This wiki is also for additional "lessons"---articles about general WebGL progra
 
 [Components](https://github.com/encyclopedia-of-code/tiny-graphics-js#components) (section located in project readme)
 
-Don't forget the general information in the project [README](https://github.com/encyclopedia-of-code/tiny-graphics-js/) as well!
+Don't forget the overview information in the project [README](https://github.com/encyclopedia-of-code/tiny-graphics-js/) as well!
 
 ## Code documentation:
 This is where to find class and method descriptions, and any usage instructions.
