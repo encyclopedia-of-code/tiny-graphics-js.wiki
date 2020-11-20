@@ -2,7 +2,7 @@ Vector and Matrix algebra are not built into JavaScript at first. The tiny-graph
 broken down into two
 parts: Vectors, then Matrices.
 
-# Part I: Vectors: **********************************************
+# Part I: Vectors
 
 You will be able to declare a 3D vector [x,y,z] supporting various common vector operations with syntax: `vec(x,y)`,
 `vec3(
@@ -215,7 +215,7 @@ green,
 blue, opacity ) each ranging from 0 to 1.
 
 
-# Part II: Matrices: **********************************************
+# Part II: Matrices
 
 For matrices, you will use class `Mat4` to generate the 4 by 4 matrices that are common in graphics. For general sized
 matrices you can use its base class `Matrix`.
