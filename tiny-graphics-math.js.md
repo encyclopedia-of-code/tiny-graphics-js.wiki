@@ -10,8 +10,8 @@ parts: Vectors, then Matrices.
 
 # Part I: Vectors: **********************************************
 
-You will be able to declare a 3D vector [x,y,z] supporting various common vector operations with syntax: `vec(x,y), vec3(
-x,y,z ) or vec4( x,y,z, zero or one )`. For general sized (larger) vectors, use class `Vector` and declare them with
+You will be able to declare a 3D vector [x,y,z] supporting various common vector operations with syntax: `vec(x,y)`, `vec3(
+x,y,z )` or `vec4( x,y,z, zero or one )`. For general sized (larger) vectors, use class `Vector` and declare them with
 standard Array-supported operations.
 
 To create vector algebra tools that performs well in JavaScript, we based class `Vector` on consecutive buffers (using
@@ -22,7 +22,7 @@ allocating new array objects when possible, since these will all have to be garb
 
 ## How to use, with examples:
 
-** For vector size 3: **
+**For vector size 3:**
 
 - equals: `vec3( 1,0,0 ).equals( vec3( 1,0,0 ) )` returns true.
 - plus: `vec3( 1,0,0 ).plus ( vec3( 1,0,0 ) )` returns the Vector3 [ 2,0,0 ].
@@ -41,10 +41,10 @@ allocating new array objects when possible, since these will all have to be garb
 - cross: `vec3( 1,0,0 ).cross( vec3( 0,1,0 ) )` returns the Vector3 [ 0,0,1 ]. Use only on 3x1 Vecs.
 - to_string: `vec3( 1,2,3 ).to_string()` returns the string `[vec3 1, 2, 3]`
 
-** Vector size 4 operations are similar to the above, except for: **
+**Vector size 4 operations are similar to the above, except for:**
 to3: `vec4( 4,3,2,1 ).to3()` returns the the `Vector3` containing [ 4,3,2 ]. Use to truncate `Vector4` to `Vector3`.
 
-** To assign by value **
+**To assign by value**
 copy: `let new_vector = old_vector.copy()` assigns by value so you get a different vector object.
 
 *WARNING:* Code like the following can have surprising results! Use copy() instead.
