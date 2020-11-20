@@ -45,7 +45,7 @@ to3: `vec4( 4,3,2,1 ).to3()` returns the the `Vector3` containing [ 4,3,2 ]. Use
 
 copy: `let new_vector = old_vector.copy()` assigns by value so you get a different vector object.
 
-*WARNING:* Code like the following can have surprising results! Use copy() instead.
+**WARNING:** Code like the following can have surprising results! Use copy() instead.
 ```javascript
 let vector_1 = vec3( 1,2,3 );
 let vector_2 = vector_1;
@@ -68,8 +68,7 @@ class Vector extends Float32Array
 ```
 `Vector` stores vectors of floating point numbers. Introduces vector math into JavaScript.
 
-**Note:** Because we are using JavaScript's faster `TypedArrays`, they require the square brackets during
-initialization.
+**Note:** We are using JavaScript's faster `TypedArrays`.  They require square brackets during initialization.
 
 **Warning:** Assign Vectors with `.copy()` to avoid referring two variables to the same Vector object.
 
