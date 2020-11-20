@@ -5,8 +5,9 @@ parts: Vectors, then Matrices.
 # Part I: Vectors
 
 You will be able to declare a 3D vector [x,y,z] supporting various common vector operations with syntax: `vec(x,y)`,
-`vec3(
-x,y,z )` or `vec4( x,y,z, zero or one )`. For general sized (larger) vectors, use class `Vector` and declare them with
+`vec3(x,y,z )` or `vec4( x,y,z, zero or one )`. 
+
+For larger or general sized vectors, use class `Vector` and declare them with
 standard Array-supported operations.
 
 To create vector algebra tools that performs well in JavaScript, we based class `Vector` on consecutive buffers (using
