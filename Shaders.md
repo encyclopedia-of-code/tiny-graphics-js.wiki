@@ -17,14 +17,14 @@ the simple case, the fragment shader just compares some vectors (normal, light, 
 given pixel to come up with a final color. Both shaders could get arbitrarily more complicated, because they're
 programs.
 
-Because the vertex shader program works on "each" vertex in your shape (and the source code will only mention one, in
-a variable like "position"), it may be tempting to think of a whole lot of vertex program instances running at once
+Because the vertex shader program works on "each" vertex in your shape (and the source code will only mention one vertex, in
+a variable like `position`), it may be tempting to think of a whole lot of vertex program instances running at once
 to process all your vertices. Likewise for the fragment shader, which works on "each" pixel in a triangle (and the
 source code again only mentions one), so you might be tempted to think of billions of processors each running your
 fragment shader program. After all, there are a lot of pixels to process per triangle, per shape, per scene!
 
 But instead, think of it this way: You have one GPU. It runs your vertex shader program, but it runs it on your whole
-vertex array *at once*. Every time you do an operation to access a per-vertex variable like "position", the program
+vertex array *at once*. Every time you do an operation to access a per-vertex variable like `position`, the program
 really accesses *all* the positions, creating an array of instances to store the result for each vertex. Every math
 operation modifies each array element in lockstep. Likewise, think of the fragment shader as running operations on
 every pixel at once in lockstep, coming up with colors for all of them.
@@ -71,12 +71,17 @@ on-screen.
 The fragment shader fills in (shades) every per-pixel color (called fragments) overlapping where the triangle landed.
 It retrieves different values (such as vectors) that are stored at three extreme points of the triangle, and then
 interpolates the values weighted by the pixel's proximity to each extreme point, using them in formulas to determine
-color. GLSL variables of type "varying" appear to have come from a single vertex, but are actually coming from all
-three. When you ask for a given data field that was available at the vertices, what you get instead from a "varying"
+color. GLSL variables of type `varying` appear to have come from a single vertex, but are actually coming from all
+three. When you ask for a given data field that was available at the vertices, what you get instead from a `varying`
 field is a value that has been interpolated between the three values stored at vertices.
+
+If you try to modify one of your `varying` fields with an assignment, you'll get an error.  Although they appear to be
+variables, they actually are not!  Varyings are read-only.  That's because whenever you access a varying, it doesn't
+directly pull out a value stored in a memory address somewhere, but instead performs a complex calculation, like calling
+a function.  The function returns a weighted sum of three values stored at your three triangle corners. 
 
 The fragment colors may or may not become final pixel colors; there could already be other triangles' fragments
 occupying the same pixels. Instead, think of fragment colors as "candidiates" to become physical pixel colors on your
 screen. After the fragment shader runs, the Z-Buffer test may be applied to see if the new triangle is closer to the
 camera, and even if so, blending settings may interpolate some of the old color into the result. Finally, an image is
-displayed onscreen.
+displayed onscreen!
