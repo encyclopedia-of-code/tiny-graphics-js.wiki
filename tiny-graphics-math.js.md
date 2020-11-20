@@ -1,21 +1,19 @@
 Vector and Matrix algebra are not built into JavaScript at first. The tiny-graphics-math.js file adds it in. The file is
-broken down into two
-parts: Vectors, then Matrices.
+broken down into two parts: Vectors, then Matrices.
 
 # Part I: Vectors
 
 You will be able to declare a 3D vector [x,y,z] supporting various common vector operations with syntax: `vec(x,y)`,
-`vec3(x,y,z )` or `vec4( x,y,z, zero or one )`. 
+`vec3(x,y,z )` or `vec4( x,y,z, zero or one )`.
 
-For larger or general sized vectors, use class `Vector` and declare them with
-standard Array-supported operations.
+For larger or general sized vectors, use class `Vector` and declare them with standard Array-supported operations.
 
-To create vector algebra tools that performs well in JavaScript, we based class `Vector` on consecutive buffers (using
-types `Float32Array`). Classes `Vector3` and `Vector4` are similar to `Vector`. Shorthand functions for creating them
-are,
-respectively, `vec3()`, `vec4()`, and `vec()`. Implementations should specialize for common vector sizes 3 and 4, since
-JavaScript engines can better optimize functions when they can predict argument count. Implementations should also avoid
-allocating new array objects when possible, since these will all have to be garbage collected.
+To create vector algebra tools that performs well in JavaScript, we based class `Vector` on the built-in type
+`Float32Array` which stores floats consecutively in memory. Classes `Vector3` and `Vector4` are similar to `Vector`.
+Shorthand functions for creating them are, respectively, `vec3()`, `vec4()`, and `vec()`. Implementations should
+specialize for common vector sizes 3 and 4, since JavaScript engines can better optimize functions when they can predict
+argument count. Implementations should also avoid allocating new array objects when possible, since these will all have
+to be garbage collected.
 
 ## How to use, with examples:
 
@@ -374,5 +372,5 @@ pipeline expects.
 static inverse( m )
 ```
 Returns a new `Mat4` containing the 4x4 inverse of this one. Computing it is slow because of the sheer amount of
-arithmetic steps in the function.  Call `inverse()` fewer times when possible. Cache the result of calling `inverse()`
+arithmetic steps in the function. Call `inverse()` fewer times when possible. Cache the result of calling `inverse()`
 (save it somewhere) whenever it is expected to stay the same the next time you need it.
