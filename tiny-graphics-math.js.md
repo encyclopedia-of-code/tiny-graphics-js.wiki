@@ -1,52 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body style="white-space: pre-wrap;">
 Vector and Matrix algebra are not built into JavaScript at first. The tiny-graphics-math.js file adds it in. The file is broken down into two
 parts: Vectors, then Matrices.
 
-# Part I: Vectors: *************************************************************************************
+# Part I: Vectors: **********************************************
 
-You will be able to declare a 3D vector [x,y,z] supporting various common vector operations with syntax: vec(x,y), vec3(
-x,y,z ) or vec4( x,y,z, zero or one ). For general sized (larger) vectors, use class Vector and declare them with
+You will be able to declare a 3D vector [x,y,z] supporting various common vector operations with syntax: `vec(x,y), vec3(
+x,y,z ) or vec4( x,y,z, zero or one )`. For general sized (larger) vectors, use class `Vector` and declare them with
 standard Array-supported operations.
 
-To create vector algebra tools that performs well in JavaScript, we based class Vector on consecutive buffers (using
-types Float32Array). Classes Vector3 and Vector4 are similar to Vector. Shorthand functions for creating them are,
-respectively, vec3(), vec4(), and vec(). Implementations should specialize for common vector sizes 3 and 4, since
+To create vector algebra tools that performs well in JavaScript, we based class `Vector` on consecutive buffers (using
+types `Float32Array`). Classes `Vector3` and `Vector4` are similar to `Vector`. Shorthand functions for creating them are,
+respectively, `vec3()`, `vec4()`, and `vec()`. Implementations should specialize for common vector sizes 3 and 4, since
 JavaScript engines can better optimize functions when they can predict argument count. Implementations should also avoid
 allocating new array objects when possible, since these will all have to be garbage collected.
 
 ## How to use, with examples:
 
-** For vector size 3 **
+** For vector size 3: **
 
-equals: "vec3( 1,0,0 ).equals( vec3( 1,0,0 ) )" returns true.
-plus: "vec3( 1,0,0 ).plus ( vec3( 1,0,0 ) )" returns the Vector3 [ 2,0,0 ].
-minus: "vec3( 1,0,0 ).minus ( vec3( 1,0,0 ) )" returns the Vector3 [ 0,0,0 ].
-mult-pairs: "vec3( 1,2,3 ).mult_pairs( vec3( 3,2,0 ) )" returns the Vector3 [ 3,4,0 ].
-scale: "vec3( 1,2,3 ).scale( 2 )" overwrites the Vector3 with [ 2,4,6 ].
-times: "vec3( 1,2,3 ).times( 2 )" returns the Vector3 [ 2,4,6 ].
-randomized: Returns this Vector3 plus a random Vector3 of a given maximum vector length.
-mix: "vec3( 0,2,4 ).mix( vec3( 10,10,10 ), .5 )" returns the Vector3 [ 5,6,7 ].
-norm: "vec3( 1,2,3 ).norm()" returns the square root of 15.
-normalized: "vec3( 4,4,4 ).normalized()" returns the Vector3 [ sqrt(3), sqrt(3), sqrt(3) ]
-normalize: "vec3( 4,4,4 ).normalize()" overwrites the Vector3 with [ sqrt(3), sqrt(3), sqrt(3) ].
-dot: "vec3( 1,2,3 ).dot( vec3( 1,2,3 ) )" returns 15.
-cast: "vec3.cast( [-1,-1,0], [1,-1,0], [-1,1,0] )" converts the type of all elements passed in from Array to Vector3.
-to4: "vec3( 1,2,3 ).to4( true or false )" returns the homogeneous Vector4 [ 1,2,3, 1 or 0 ].
-cross: "vec3( 1,0,0 ).cross( vec3( 0,1,0 ) )" returns the Vector3 [ 0,0,1 ]. Use only on 3x1 Vecs.
-to_string: "vec3( 1,2,3 ).to_string()" returns the string "[vec3 1, 2, 3]"
+- equals: `vec3( 1,0,0 ).equals( vec3( 1,0,0 ) )` returns true.
+- plus: `vec3( 1,0,0 ).plus ( vec3( 1,0,0 ) )` returns the Vector3 [ 2,0,0 ].
+- minus: `vec3( 1,0,0 ).minus ( vec3( 1,0,0 ) )` returns the Vector3 [ 0,0,0 ].
+- mult-pairs: `vec3( 1,2,3 ).mult_pairs( vec3( 3,2,0 ) )` returns the Vector3 [ 3,4,0 ].
+- scale: `vec3( 1,2,3 ).scale( 2 )` overwrites the Vector3 with [ 2,4,6 ].
+- times: `vec3( 1,2,3 ).times( 2 )` returns the Vector3 [ 2,4,6 ].
+- randomized: Returns this `Vector3` plus a random Vector3 of a given maximum vector length.
+- mix: `vec3( 0,2,4 ).mix( vec3( 10,10,10 ), .5 )` returns the Vector3 [ 5,6,7 ].
+- norm: `vec3( 1,2,3 ).norm()` returns the square root of 15.
+- normalized: `vec3( 4,4,4 ).normalized()` returns the Vector3 [ sqrt(3), sqrt(3), sqrt(3) ]
+- normalize: `vec3( 4,4,4 ).normalize()` overwrites the Vector3 with [ sqrt(3), sqrt(3), sqrt(3) ].
+- dot: `vec3( 1,2,3 ).dot( vec3( 1,2,3 ) )` returns 15.
+- cast: `vec3.cast( [-1,-1,0], [1,-1,0], [-1,1,0] )` converts the type of all elements passed in from Array to Vector3.
+- to4: `vec3( 1,2,3 ).to4( true or false )` returns the homogeneous Vector4 [ 1,2,3, 1 or 0 ].
+- cross: `vec3( 1,0,0 ).cross( vec3( 0,1,0 ) )` returns the Vector3 [ 0,0,1 ]. Use only on 3x1 Vecs.
+- to_string: `vec3( 1,2,3 ).to_string()` returns the string `[vec3 1, 2, 3]`
 
 ** Vector size 4 operations are similar to the above, except for: **
-to3: "vec4( 4,3,2,1 ).to3()" returns the the Vector3 containing [ 4,3,2 ]. Use to truncate Vector4 to Vector3.
+to3: `vec4( 4,3,2,1 ).to3()` returns the the `Vector3` containing [ 4,3,2 ]. Use to truncate `Vector4` to `Vector3`.
 
 ** To assign by value **
-copy: "let new_vector = old_vector.copy()" assigns by value so you get a different vector object.
+copy: `let new_vector = old_vector.copy()` assigns by value so you get a different vector object.
 
-WARNING: Code like the following can have surprising results! Use copy() instead.
+*WARNING:* Code like the following can have surprising results! Use copy() instead.
+```javascript
 let vector_1 = vec3( 1,2,3 );
 let vector_2 = vector_1;
 vector_2.scale( 2 ); // vector_1 no longer equals [ 1,2,3 ]!
+```
 
 ** For any size **
-to declare: Vector.of( 1,2,3,4,5,6,7,8,9,10 ) returns a Vector filled with those ten entries.
+to declare: `Vector.of( 1,2,3,4,5,6,7,8,9,10 )` returns a Vector filled with those ten entries.
 
 ** For multiplication by matrices **
 "any_mat4.times( vec4( 1,2,3,0 ) )" pre-multiplies the homogeneous vector [ 1,2,3,0 ]
@@ -191,7 +200,7 @@ math.color is just an alias for class Vector4. Colors should be made as special 
 blue, opacity ) each ranging from 0 to 1.
 
 
-# Part II: Matrices: *************************************************************************************
+# Part II: Matrices: **********************************************
 
 For matrices, you will use class Mat4 to generate the 4 by 4 matrices that are common in graphics. For general sized
 matrices you can use class Matrix.
@@ -343,3 +352,6 @@ static inverse( m )
 Returns a new Mat4 containing the 4x4 inverse of this one. Computing it is slow because of the sheer amount of
 arithmetic steps visible below; call inverse() fewer times when possible.  Cache the result of calling inverse()
 (save it somewhere) whenever it is expected to stay the same the next time you need it.
+
+</body>
+</html>
