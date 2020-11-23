@@ -58,7 +58,7 @@ range will be off-screen and shouldn't be processed further.
 3. Next, the GPU scales your point to the space of the viewport, using your viewport settings, so that it is expressed
 in pixel coordinates on screen. Pixel coordinates tend to be large (think of your screen resolution), whereas before the
 point was in a normalized space from -1 to 1 for easier clipping.
-4. Next, multiple vertices are grouped together according to your index settings and chosen primitive type.
+4. Next, multiple vertices are grouped together according to your index settings and chosen primitive type (usually triangles).
 5. Next, the GPU determines which pixels are overlapped by each primitive shape. In a process called "rasterization", it
 comes up with a discrete pixel list by stepping between the endpoints of a primitive.
 6. Finally, as per-triangle pixel lists become ready, the GPU launches an instance of the "Fragment Shader" to act on
