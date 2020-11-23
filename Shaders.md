@@ -18,10 +18,11 @@ given pixel to come up with a final color. Both shaders could get arbitrarily mo
 programs.
 
 Because the vertex shader program works on "each" vertex in your shape (and the source code will only mention one vertex, in
-a variable like `position`), it may be tempting to think of a whole lot of vertex program instances running at once
-to process all your vertices. Likewise for the fragment shader, which works on "each" pixel in a triangle (and the
+a variable like `position`), it's almost like you have a whole lot of vertex program instances running at once
+to process all your vertices, with each program getting its own value of the `position` variable. Likewise for the fragment
+ shader, which works on "each" pixel in a triangle (and the
 source code again only mentions one), so you might be tempted to think of billions of processors each running your
-fragment shader program. After all, there are a lot of pixels to process per triangle, per shape, per scene!
+fragment shader program, each upon a different pixel. It would take a huge number of processors; there are a lot of pixels to process per triangle, multiplied by how many triangles per shape, multiplied by how many shapes per scene!
 
 But instead, think of it this way: You have one GPU. It runs your vertex shader program, but it runs it on your whole
 vertex array *at once*. Every time you do an operation to access a per-vertex variable like `position`, the program
