@@ -36,7 +36,7 @@ pixels to process, exceeding the number of shader units in the hardware, so GPUs
 it can handle before going back for more. 
 
 So the GPU works like this: the streaming pipeline gradually receives vertices, outputs triangles to the
-fragment shader, then finally outputs pixels. Remember to think of each GLSL instruction as executing on every array
+fragment shader which streams in as many as it can process the pixels of, then finally outputs pixels. Remember to think of each GLSL instruction as executing on every array
 index at once. In GLSL, any input data fields will appear to refer to just one element, but really they affect all the
 stored vertices at once in parallel. Branching down different code paths per element index isn't impossible but it's
 expensive (slow), because the hardware doesn't expect you to do it.
