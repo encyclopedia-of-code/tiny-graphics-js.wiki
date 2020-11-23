@@ -33,7 +33,9 @@ every pixel at once in lockstep, coming up with colors for all of them.
 The amount of shader "units" determines how parallel a GPU is. Each unit is probably not a complete processor, but just
 more capacity to handle operations upon that many more array elements at once. Often there are too many vertices or
 pixels to process, exceeding the number of shader units in the hardware, so GPUs usually stream in as many elements as
-it can handle before going back for more. The streaming pipeline gradually receives vertices, outputs triangles to the
+it can handle before going back for more. 
+
+So the GPU works like this: the streaming pipeline gradually receives vertices, outputs triangles to the
 fragment shader, then finally outputs pixels. Remember to think of each GLSL instruction as executing on every array
 index at once. In GLSL, any input data fields will appear to refer to just one element, but really they affect all the
 stored vertices at once in parallel. Branching down different code paths per element index isn't impossible but it's
