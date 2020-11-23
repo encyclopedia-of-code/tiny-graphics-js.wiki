@@ -13,7 +13,7 @@ What shader programs do is to answer these questions:
 - Fragment Shader: Given all the pixels overlapped by a triangle, what determines their colors?
 
 In the simple case, the vertex shader just relocates each given 3D point by applying the final matrix product to it. In
-the simple case, the fragment shader just compares some vectors (normal, light, and camera vectors) originating any
+the simple case, the fragment shader just compares some vectors (normal, light, and camera vectors) originating out of any
 given pixel to come up with a final color. Both shaders could get arbitrarily more complicated, because they're
 programs.
 
