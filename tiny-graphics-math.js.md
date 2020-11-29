@@ -356,6 +356,9 @@ will be used to roll the camera upright.
 Note: As per tradition in graphics, `look_at()` assumes the result will be used for a camera and therefore stores its
 result in inverse space, where all cameras live. If you want to INSTEAD use `look_at()` to point a non-camera (a visible
 object) towards something, you can do so, but to generate the correct basis you must **re-invert** the returned matrix.
+
+Never use `look_at` to generate a movable camera system.  Calling `look_at()` generates a new matrix from scratch every time, with no way to base your camera's rotation off of previous rotation.  There’s no input to `look_at` that accounts for a previously rotated coordinate frame; therefore, incremental movements like in a video game become impossible.  If you do it that way you'll end up re inventing matrices yourself in a worse way, such as storing position and angles somewhere else. Instead, do this:  Just invert your current camera matrix, modify that by post-multiplying a translate and/or a rotate, and then re-invert it and put it back into your camera matrix to result in camera changes over time.
+
 ```javascript
 static orthographic( left, right, bottom, top, near, far )
 ```
