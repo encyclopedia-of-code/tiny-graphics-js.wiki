@@ -217,7 +217,7 @@ for
 your `Component`.
 
 **WARNING:** ALL `Shape`, `Shader`, and `Texture` declarations should go inside of `init()`. To declare them elsewhere
-will result in serious damage to performance, since these objects are not meant to be transmitted to the GPU more than
+will result in serious damage to performance, since these objects are not intended to be transmitted to the GPU more than
 once (remember that `render_animation` is called every frame!). If a failure to heed this is detected, an error message
 results.
 
