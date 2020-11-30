@@ -13,15 +13,16 @@ What shader programs do is to answer these questions:
 - Fragment Shader: Given all the pixels overlapped by a triangle, what determines their colors?
 
 In the simple case, the vertex shader just relocates each given 3D point by applying the final matrix product to it. In
-the simple case, the fragment shader just compares some vectors (normal, light, and camera vectors) originating any
+the simple case, the fragment shader just compares some vectors (normal, light, and camera vectors) originating out of any
 given pixel to come up with a final color. Both shaders could get arbitrarily more complicated, because they're
 programs.
 
 Because the vertex shader program works on "each" vertex in your shape (and the source code will only mention one vertex, in
-a variable like `position`), it may be tempting to think of a whole lot of vertex program instances running at once
-to process all your vertices. Likewise for the fragment shader, which works on "each" pixel in a triangle (and the
+a variable like `position`), it's almost like you have a whole lot of vertex program instances running at once
+to process all your vertices, with each program getting its own value of the `position` variable. Likewise for the fragment
+ shader, which works on "each" pixel in a triangle (and the
 source code again only mentions one), so you might be tempted to think of billions of processors each running your
-fragment shader program. After all, there are a lot of pixels to process per triangle, per shape, per scene!
+fragment shader program, each upon a different pixel. It would take a huge number of processors; there are a lot of pixels to process per triangle, multiplied by how many triangles per shape, multiplied by how many shapes per scene!
 
 But instead, think of it this way: You have one GPU. It runs your vertex shader program, but it runs it on your whole
 vertex array *at once*. Every time you do an operation to access a per-vertex variable like `position`, the program
@@ -32,8 +33,10 @@ every pixel at once in lockstep, coming up with colors for all of them.
 The amount of shader "units" determines how parallel a GPU is. Each unit is probably not a complete processor, but just
 more capacity to handle operations upon that many more array elements at once. Often there are too many vertices or
 pixels to process, exceeding the number of shader units in the hardware, so GPUs usually stream in as many elements as
-it can handle before going back for more. The streaming pipeline gradually receives vertices, outputs triangles to the
-fragment shader, then finally outputs pixels. Remember to think of each GLSL instruction as executing on every array
+it can handle before going back for more. 
+
+So the GPU works like this: the streaming pipeline gradually receives vertices, outputs triangles to the
+fragment shader which streams in as many as it can process the pixels of, then finally outputs pixels. Remember to think of each GLSL instruction as executing on every array
 index at once. In GLSL, any input data fields will appear to refer to just one element, but really they affect all the
 stored vertices at once in parallel. Branching down different code paths per element index isn't impossible but it's
 expensive (slow), because the hardware doesn't expect you to do it.
@@ -55,7 +58,7 @@ range will be off-screen and shouldn't be processed further.
 3. Next, the GPU scales your point to the space of the viewport, using your viewport settings, so that it is expressed
 in pixel coordinates on screen. Pixel coordinates tend to be large (think of your screen resolution), whereas before the
 point was in a normalized space from -1 to 1 for easier clipping.
-4. Next, multiple vertices are grouped together according to your index settings and chosen primitive type.
+4. Next, multiple vertices are grouped together according to your index settings and chosen primitive type (usually triangles).
 5. Next, the GPU determines which pixels are overlapped by each primitive shape. In a process called "rasterization", it
 comes up with a discrete pixel list by stepping between the endpoints of a primitive.
 6. Finally, as per-triangle pixel lists become ready, the GPU launches an instance of the "Fragment Shader" to act on
