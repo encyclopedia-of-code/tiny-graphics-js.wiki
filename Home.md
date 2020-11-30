@@ -14,6 +14,8 @@ Don't forget the overview information in the project [README](https://github.com
 ## Code documentation:
 This is where to find class and method descriptions, and any usage instructions.
 
+### Core library
+
 [Classes defined within file **tiny-graphics.js**](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/tiny-graphics.js)
 - (Shape, Shader, Texture, Component)
 
@@ -23,3 +25,8 @@ This is where to find class and method descriptions, and any usage instructions.
 
 [Classes defined within file **tiny-graphics-gui.js**](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/tiny-graphics-gui.js)
 - (Controls_Widget, Keyboard_Manager, Code_Manager, Code_Widget, Editor_Widget)
+
+### Examples
+
+[Classes defined within file **common-shapes.js**](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/common-shapes.js)
+- (Triangle, Square, Tetrahedron, Windmill, Cube, Subdivision_Sphere, Grid_Patch, Surface_Of_Revolution, Regular_2D_Polygon, Cone_Tip, Torus, Grid_Sphere, Closed_Cone, Rounded_Closed_Cone, Capped_Cylinder, Rounded_Capped_Cylinder, Axis_Arrows, Minimal_Shape)
