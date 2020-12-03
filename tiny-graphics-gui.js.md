@@ -1,3 +1,6 @@
+# Summary
+
+This file defines templates for a few interactive document areas called "widgets" so the user can affect the nearby 3D drawing area.  The sample widgets include a panel of controls that grows for each `Component` object that exists, or another one that is a source code printout with syntax highlighting, or another one that is an editor and submission system.  These widgets are just examples of the many possibilities of useful panels that could be added to a document based on nested `Component` objects.
 
 # Controls_Widget
 ```javascript
