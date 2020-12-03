@@ -35,16 +35,16 @@ mouse_enabled_canvases  = new Set ();
 will_take_over_uniforms = true;
 ```
   
-- roll:  User requested roll angle.
-- look_around_locked:  Defaults to true so that first person camera panning is turned off initially; modify if you want the player to immediately be able to pan by hovering.
-- thrust:  User requested translation vector along all requested axes.
-- pos: Logged value of the current position of the camera, or origin of the coordinate system.
-- z-axis: Logged value of the current direction forward from the camera / coordinate system.
-- radians_per_frame:  Modify this constant to change the default speed of camera panning, or use the key controls to change speed real-time.
-- meters_per_frame:  Modify this constant to change the default speed of camera travel, or use the key controls to change speed real-time.
-- speed_multiplier:  The default speed factor that affects both rotational and translational speeds.
-- mouse_enabled_canvases: The set of all canvases on the page that this `Movement_Controls` object watches for mouse interactions.
-- will_take_over_uniforms:  Obsolete variable.
+- `roll`:  User requested roll angle.
+- `look_around_locked`:  Defaults to true so that first person camera panning is turned off initially; modify if you want the player to immediately be able to pan by hovering.
+- `thrust`:  User requested translation vector along all requested axes.
+- `pos`: Logged value of the current position of the camera, or origin of the coordinate system.
+- `z-axis`: Logged value of the current direction forward from the camera / coordinate system.
+- `radians_per_frame`:  Modify this constant to change the default speed of camera panning, or use the key controls to change speed real-time.
+- `meters_per_frame`:  Modify this constant to change the default speed of camera travel, or use the key controls to change speed real-time.
+- `speed_multiplier`:  The default speed factor that affects both rotational and translational speeds.
+- `mouse_enabled_canvases`: The set of all canvases on the page that this `Movement_Controls` object watches for mouse interactions.
+- `will_take_over_uniforms`:  Obsolete variable.
 
 ```javascript
 set_recipient( matrix_closure, inverse_closure )
