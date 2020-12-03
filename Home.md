@@ -30,3 +30,6 @@ This is where to find class and method descriptions, and any usage instructions.
 
 [Classes defined within file **common-shapes.js**](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/common-shapes.js)
 - (Triangle, Square, Tetrahedron, Windmill, Cube, Subdivision_Sphere, Grid_Patch, Surface_Of_Revolution, Regular_2D_Polygon, Cone_Tip, Torus, Grid_Sphere, Closed_Cone, Rounded_Closed_Cone, Capped_Cylinder, Rounded_Capped_Cylinder, Axis_Arrows, Minimal_Shape)
+
+[Classes defined within file **common-components.js**](https://github.com/encyclopedia-of-code/tiny-graphics-js/wiki/common-components.js)
+- (Minimal_Webgl_Demo, Movement_Controls)
