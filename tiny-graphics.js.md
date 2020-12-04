@@ -4,7 +4,9 @@
 class Shape
 ```
 `Shape` explains to the GPU the layout of one type of 3D shape. `Shape` objects organize all data related to one shape,
-along with copying the definition into GPU memory. Data is broken down per-vertex of the shape. Think of vertices as the
+along with copying the definition into GPU memory. 
+
+Data is broken down per-vertex of the shape. Think of vertices as the
 corner points of your shape, but in addition to storing a position, they could store additional data per vertex as
 needed. To use a Shape, fill in the `arrays` property, within which you design all the fields that you can look up in a
 vertex. For each field, a whole array will be made here of that data type, indexed per vertex. Along with your fields is
