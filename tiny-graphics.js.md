@@ -50,7 +50,7 @@ GPU.
 ```javascript
 static insert_transformed_copy_into (recipient, args, points_transform = Mat4.identity ())
 ```
-Builds compound shapes, which are `Shapes` with array contents combined out of smaller shapes' arrays. A copy of this
+Create compound shapes, which are `Shapes` with array contents combined out of smaller shapes' arrays. A copy of this
 shape is made (using the given args) and inserted into any `recipient` shape you pass in. Compound shapes help reduce
 draw calls and speed up performance. One shape joins the other at a custom transform offset `points_transform`,
 adjusting `positions` and `normals` appropriately.
