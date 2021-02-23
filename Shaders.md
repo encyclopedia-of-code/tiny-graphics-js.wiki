@@ -2,7 +2,7 @@
 
 ## How GPUs work in general:
 
-Every time the graphics card (GPU) draws a shape for us, it will run two programs: The vertex shader, then the fragment
+Every time the graphics card (GPU) draws a shape for us in WebGL, it will run two programs: The vertex shader, then the fragment
 shader. That's their order. The code for both shader programs is just a string when you deal with it in JavaScript;
 later, at runtime, you will send it to the graphics card. Once the shaders arrive, both get compiled and linked by the
 GPU hardware, and then are ready to use.
