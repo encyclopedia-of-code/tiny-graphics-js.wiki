@@ -17,8 +17,8 @@ the simple case, the fragment shader just compares some vectors (normal, light, 
 given pixel on the shape's surface to come up with a final color. Both shaders could get arbitrarily more complicated, because they're
 programs.
 
-Because the vertex shader program works on "each" vertex in your shape (and the source code will only mention one vertex, in
-a variable like `position`), it's almost like you have a whole lot of vertex program instances running at once
+The vertex shader program works on "each" vertex in your shape, and the source code will only mention one vertex, in
+a variable like `position`.  Therefore, it's almost like you have a whole lot of vertex program instances running at once
 to process all your vertices, with each program getting its own value of the `position` variable. Likewise for the fragment
  shader, which works on "each" pixel in a triangle (and the
 source code again only mentions one), so you might be tempted to think of billions of processors each running your
