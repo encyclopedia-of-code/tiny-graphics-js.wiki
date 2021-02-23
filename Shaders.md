@@ -22,9 +22,9 @@ a variable like `position`.  Therefore, it's almost like you have a whole lot of
 to process all your vertices, with each program getting its own value of the `position` variable. Likewise for the fragment
  shader, which works on "each" pixel in a triangle (and the
 source code again only mentions one), so you might be tempted to think of billions of processors each running your
-fragment shader program, each upon a different pixel. It would take a huge number of processors; there are a lot of pixels to process per triangle, multiplied by how many triangles per shape, multiplied by how many shapes per scene!
+fragment shader program, each upon a different pixel. It would take a huge number of processors; there are a lot of pixels to process per triangle, multiplied by how many triangles per shape, multiplied by how many shapes per scene, even including all the ones that overlap!  
 
-But instead, think of it this way: You have one GPU. It runs your vertex shader program, but it runs it on your whole
+That's too many.  You don't really have that many processors.  Instead, think of it this way: You have one GPU. It runs your vertex shader program, but it runs it on your whole
 vertex array *at once*. Every time you do an operation to access a per-vertex variable like `position`, the program
 really accesses *all* the positions, creating an array of instances to store the result for each vertex. Every math
 operation modifies each array element in lockstep. Likewise, think of the fragment shader as running operations on
