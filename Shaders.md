@@ -7,14 +7,14 @@ shader. That's their order. The code for both shader programs is just a string w
 later, at runtime, you will send it to the graphics card. Once the shaders arrive, both get compiled and linked by the
 GPU hardware, and then are ready to use.
 
-What shader programs do is to answer these questions:
+All that shader programs do is to answer these questions:
 
 - Vertex Shader: Given all the points defining a shape, where should they land onscreen this time?
 - Fragment Shader: Given all the pixels overlapped by a triangle, what determines their colors?
 
 In the simple case, the vertex shader just relocates each given 3D point by applying the final matrix product to it. In
 the simple case, the fragment shader just compares some vectors (normal, light, and camera vectors) originating out of any
-given pixel to come up with a final color. Both shaders could get arbitrarily more complicated, because they're
+given pixel on the shape's surface to come up with a final color. Both shaders could get arbitrarily more complicated, because they're
 programs.
 
 Because the vertex shader program works on "each" vertex in your shape (and the source code will only mention one vertex, in
