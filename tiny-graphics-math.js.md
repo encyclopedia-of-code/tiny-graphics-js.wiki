@@ -226,7 +226,6 @@ class Matrix extends Array
 
 Example usage:
 
-- `Matrix( rows )` (where rows is an array of float arrays) returns a `Matrix` with those rows.
 - `M.set_identity( m, n )` assigns the m by n identity to `Matrix` M.
 - `M.sub_block( start, end )` where start and end are each a `[ row, column ]` pair returns a sub-rectangle cut out
 from M.
@@ -241,10 +240,6 @@ from M.
 1D array of raw floats.
 - `M.to_string()` where M contains the 4x4 identity returns the string "[[1, 0, 0, 0] [0, 1, 0, 0] [0, 0, 1, 0] [0,
 0, 0, 1]]".
-```javascript
-constructor( ...args )
-```
-Builds a `Matrix` out of the supplied rows. Pass in multiple arrays of floats.
 ```javascript
 set( M )
 ```
